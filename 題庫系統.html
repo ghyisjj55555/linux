@@ -681,7 +681,18 @@ const ALL_QUESTIONS = [
 {id:6,text:"關於 /lost+found 的敘述，下列哪一項錯誤？",opts:["使用標準的 EXT2/EXT3 檔案系統格式才會產生的一個特殊目錄","當檔案系統發生錯亂時，系統會將遺失關聯的資料放置到該目錄內","系統重新開機時會將該目錄的資料清空","若新加一顆硬碟並掛載於 /disk 目錄中，則系統就會自動產生一個類似以下的目錄：/disk/lost+found"],ans:2,diff:"中",exp:"系統重啟後並不會主動清空 /lost+found 目錄內的內容。"},
 {id:7,text:"下列哪一行指令可將系統最新的兩秒程序資訊存在檔案 proc.txt 中，並且依 CPU 負載量為排序依據？",opts:["ps aux | awk '$3' | sort -n ; sleep 2 > proc.txt","top -d2 -n1 > proc.txt","top -d2 -n1 -b > proc.txt","ps -aux -d2 -n1 > proc.txt"],ans:2,diff:"中",exp:"-d：更新間隔時長（秒）。-n：更新次數限制。-b：batch 模式，可輸出至檔案。"},
 {id:8,text:"下列哪一個指令可以掃描使用者的檔案與目錄？",opts:["quotacheck -v","quotacheck -u","quotacheck -e","quotacheck -i"],ans:1,diff:"中",exp:"quotacheck -u 可以掃描使用者的檔案與目錄（內定動作）。"},
-{id:9,text:"關於 bash script 中比較數字大小（$a -lt \"$b\"）的說明，列出大於等於 2 小於 10 的數的正確描述？",opts:["列出大於 2 小於 10 的數","列出大於等於 2 小於 10 的數","列出大於 2 小於等於 10 的數","列出大於等於 2 小於等於 10 的數"],ans:1,diff:"中",exp:"$a -lt \"$b\"：a 是否小於 b（less than）。"},
+{id:9,text:"func(){
+
+if [ $1-lt $2]; then
+
+echo $1
+
+func $(($1+1)) $(($2))
+
+}
+
+func 2 10
+下列何者符合描述？",opts:["列出大於 2 小於 10 的數","列出大於等於 2 小於 10 的數","列出大於 2 小於等於 10 的數","列出大於等於 2 小於等於 10 的數"],ans:1,diff:"中",exp:"$a -lt \"$b\"：a 是否小於 b（less than）。"},
 {id:10,text:"在 bc 中，Pi=4*atan(1)（bc 的 atan() 函式為 a()），若 scale=6，執行結果為？",opts:["3.1415","3.14159","3.141592","3141.5"],ans:2,diff:"中",exp:"Pi=4*a(1)，bc 中 scale 的數值代表小數點後面的位數，scale=6 即六位小數。"},
 {id:11,text:"系統管理員在查看 /etc/passwd 這個檔案時，希望將檔案內容依字母 A-z、數字 1-9 做升冪排序並列在螢幕上，請問可以使用下列哪一個指令？",opts:["tac /etc/passwd","cat /etc/passwd","sort /etc/passwd","echo /etc/passwd"],ans:2,diff:"中",exp:"sort 指令可以將檔案內容依字母數字順序進行排序並列於螢幕上。"},
 {id:12,text:"使用下列哪一個文字介面指令，可以用安全的方式連線至遠端的 Linux 作業系統？",opts:["nmap","cp","history","ssh"],ans:3,diff:"中",exp:"ssh 是常見用來以安全方式遠端連線至 Linux 作業系統的文字介面指令。"},
